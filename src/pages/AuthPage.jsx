@@ -26,7 +26,6 @@ export default function AuthPage({
   const isNewPassword = mode === '/register';
   const requiresToken = mode === '/verify-email';
   useEffect(() => {
-    document.title = `${title} | MainChatbot`;
     heading.current?.focus();
   }, [title]);
   async function submit(event) {

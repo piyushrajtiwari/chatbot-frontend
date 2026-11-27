@@ -10,6 +10,7 @@
 
 ### Changed
 
+- The browser tab uses the title **MainChatbot** across account and chat pages. The chat header still shows the active conversation title.
 - Opening `/chat` or choosing **New Chat** starts with a blank transcript. The first submitted message creates the thread ID and puts it in the conversation URL.
 - Selecting or reopening a conversation loads `GET /chat/current-chat/{thread_id}`. The client renders `human` and `ai` records using the existing chat styles.
 - The Vite proxy now forwards current-chat requests and keeps React conversation URLs available for direct navigation.
@@ -17,5 +18,6 @@
 
 ### Fixed
 
+- Markdown replies avoid extra blank lines between blocks and duplicate hard breaks while preserving line breaks in message text.
 - Switching threads cancels the obsolete history request so a slower response cannot replace the selected conversation.
 - Resetting a password clears the frontend session and returns the user to sign-in with confirmation.

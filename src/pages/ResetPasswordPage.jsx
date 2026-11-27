@@ -11,7 +11,6 @@ export default function ResetPasswordPage({ auth }) {
   const { busy, error, invalidLink, resetPassword } = usePasswordReset(token);
 
   useEffect(() => {
-    document.title = 'Reset your password | MainChatbot';
     heading.current?.focus();
   }, []);
 

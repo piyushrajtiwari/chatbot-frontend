@@ -2,6 +2,8 @@
 
 React web app for signing in, starting a conversation, and reopening saved chats. It uses React Router for account and chat routes, Tailwind CSS and shared tokens for styling, and streaming Markdown for assistant replies.
 
+The browser tab reads **MainChatbot** across the app. In the chat workspace, the active conversation title appears in the header and sidebar.
+
 ## Run locally
 
 Use Node.js 24 with npm. Start the FastAPI service at `http://127.0.0.1:8000` by following the README in the sibling `backend_chatbot/` directory.
@@ -22,6 +24,8 @@ Open [MainChatbot on localhost](http://localhost:5173). Set the backend's `FRONT
 1. Register, verify your email, and sign in. `/chat` shows a blank transcript and the composer. Previously saved conversations appear in the sidebar.
 2. Send a message. MainChatbot creates a `thread_id`, opens `/chat/<threadId>`, and streams the reply.
 3. Select a saved conversation, including the active one, to fetch its latest saved messages. Reload its URL to reopen it, or select **New Chat** to start with a blank transcript again.
+
+Try a current-weather or web-search question to exercise the backend's lookup tools through the same composer.
 
 ## Development checks
 

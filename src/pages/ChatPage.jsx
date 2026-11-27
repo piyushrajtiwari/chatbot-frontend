@@ -26,7 +26,6 @@ export default function ChatPage({ auth }) {
   const scroll = useRef(null);
   const stickToBottom = useRef(true);
   const selected = chat.chats.find(item => item.id === chat.threadId);
-  useEffect(() => { document.title = `${selected?.title || 'New conversation'} | MainChatbot`; }, [selected?.title]);
   useEffect(() => { stickToBottom.current = true; }, [locationKey]);
   useEffect(() => {
     if (stickToBottom.current && scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight;

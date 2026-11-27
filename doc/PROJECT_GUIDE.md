@@ -6,7 +6,7 @@
 
 | Area | Source | Responsibility |
 | --- | --- | --- |
-| Routing and entry | [main.jsx](../src/main.jsx), [App.jsx](../src/App.jsx) | Starts React Router, restores sessions, and restricts chat pages to signed-in users |
+| Routing and entry | [index.html](../index.html), [main.jsx](../src/main.jsx), [App.jsx](../src/App.jsx) | Defines the browser tab title, starts React Router, restores sessions, and restricts chat pages to signed-in users |
 | Account screens | [AuthPage.jsx](../src/pages/AuthPage.jsx), [ResetPasswordPage.jsx](../src/pages/ResetPasswordPage.jsx) | Registration, verification, sign-in, and password recovery |
 | Chat workspace | [ChatPage.jsx](../src/pages/ChatPage.jsx), [useChat.js](../src/hooks/useChat.js) | Sidebar, route-specific transcript, composer, stream state, and cancellation |
 | Auth and API client | [useAuth.js](../src/hooks/useAuth.js), [api.js](../src/lib/api.js) | Cookie-authenticated requests, session loading, and a shared refresh request on expiry |
@@ -25,6 +25,8 @@
 | `/chat` | Starts with a blank transcript and loads conversation summaries in the sidebar |
 | `/chat/:threadId` | Opens the specified thread and loads its transcript |
 
+All routes share the **MainChatbot** browser tab title from the HTML entry point. The chat header and active sidebar entry show the current conversation title.
+
 Session restoration uses `GET /auth/me`. On a `401`, the client attempts `POST /auth/refresh` and retries the original request once. Concurrent calls share the same refresh request. The browser sends the backend-issued HTTP-only cookies. The frontend keeps the account profile in memory and identifies the open thread by its URL.
 
 ## Conversation lifecycle
@@ -40,6 +42,10 @@ Session restoration uses `GET /auth/me`. On a `401`, the client attempts `POST /
 A first send keeps its live transcript visible during the transition to the new URL. On later visits, history comes from the server. Switching threads aborts an outstanding history read, and the app only displays the result for the current visit.
 
 The API streams `application/x-ndjson`. The decoder handles JSON lines split across network chunks and reads `token`, `done`, and `error` events. Live output uses string token content. Saved history also supports arrays of text blocks. The chat page renders assistant text as Markdown and exposes **Stop response** while a reply is streaming. Stopping aborts the browser request. Reopening the chat shows the transcript recorded in the backend checkpoint.
+
+The backend can call weather, web search, and flight-status tools during a chat turn. A live reply can include intermediate tool output in the text stream. Reopening the conversation loads the saved human and assistant messages.
+
+The chat stylesheet preserves text line breaks in user messages and reply paragraphs. Markdown blocks use their normal spacing, and each Markdown hard break displays once.
 
 ## Build and deployment
 
@@ -66,5 +72,7 @@ Keep the API routes ahead of SPA fallback. Preserve the `/auth` prefix for the r
 | [Mock chat preview](http://localhost:5173/test/preview.html) | Chat layout and streaming UI using fixture data while Vite is running |
 
 For an end-to-end smoke test with the backend running, verify a new account, sign in, and start with an empty transcript. Send a message and check that the URL contains its thread ID. Select another saved chat and then return, checking each transcript against its active sidebar entry. Reload the saved chat URL and confirm it still opens. Finally, choose **New Chat** and check that the transcript is empty again. Use a narrow viewport to check sidebar navigation and the composer.
+
+During the walkthrough, confirm the tab remains **MainChatbot** as you switch conversations and visit account pages. Check a reply with paragraphs and a Markdown list for extra blank lines, then send a multiline message with **Shift + Enter** to verify that the line breaks display.
 
 The existing provider-error test expects a generic message. The parser currently emits a string supplied by the server in an `error` event, so that test fails until error handling is aligned.
