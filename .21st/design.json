@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "project": {
+    "name": "frontend_chatbot",
+    "productType": null,
+    "stack": [
+      "react",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css",
+      "src/app.css"
+    ],
+    "components": [],
+    "assets": [
+      "src/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--color-accent": {
+        "value": "var(--accent)",
+        "source": "src/index.css"
+      },
+      "--color-accent-soft": {
+        "value": "var(--accent-soft)",
+        "source": "src/index.css"
+      },
+      "--color-heading": {
+        "value": "var(--heading)",
+        "source": "src/index.css"
+      },
+      "--color-muted": {
+        "value": "var(--muted)",
+        "source": "src/index.css"
+      },
+      "--color-surface": {
+        "value": "var(--surface)",
+        "source": "src/index.css"
+      },
+      "--color-panel": {
+        "value": "var(--panel)",
+        "source": "src/index.css"
+      },
+      "--color-border": {
+        "value": "var(--border)",
+        "source": "src/index.css"
+      },
+      "--color-error": {
+        "value": "var(--error)",
+        "source": "src/index.css"
+      },
+      "--accent": {
+        "value": "#c084fc",
+        "source": "src/index.css"
+      },
+      "--accent-soft": {
+        "value": "#30223f",
+        "source": "src/index.css"
+      },
+      "--muted": {
+        "value": "#a7a3b2",
+        "source": "src/index.css"
+      },
+      "--border": {
+        "value": "#35333f",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "src/index.css, src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-11-22T07:44:47.943Z"
+}

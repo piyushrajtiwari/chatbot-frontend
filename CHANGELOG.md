@@ -1,0 +1,21 @@
+# MainChatbot frontend changelog
+
+## Unreleased
+
+### Added
+
+- Registration, email verification, sign-in, and password recovery screens with shared form styling.
+- Protected chat workspace with a responsive conversation sidebar, Markdown replies, streaming output, and a stop control.
+- Frontend setup and architecture documentation with an API map, deployment routing, and a browser review checklist.
+
+### Changed
+
+- Opening `/chat` or choosing **New Chat** starts with a blank transcript. The first submitted message creates the thread ID and puts it in the conversation URL.
+- Selecting or reopening a conversation loads `GET /chat/current-chat/{thread_id}`. The client renders `human` and `ai` records using the existing chat styles.
+- The Vite proxy now forwards current-chat requests and keeps React conversation URLs available for direct navigation.
+- Frontend Git ignore rules cover local environment files and generated output. Example settings and the lockfile can be committed.
+
+### Fixed
+
+- Switching threads cancels the obsolete history request so a slower response cannot replace the selected conversation.
+- Resetting a password clears the frontend session and returns the user to sign-in with confirmation.

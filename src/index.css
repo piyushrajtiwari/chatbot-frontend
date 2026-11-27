@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-page: var(--page);
+  --color-border: var(--border);
+  --color-error: var(--error);
+}
+:root { font-family: Inter, 'Segoe UI', sans-serif; color: var(--heading); background: var(--page); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; color-scheme: light; --page: #f1f6ff; --surface: #ffffff; --panel: #eff6ff; --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #dbeafe; --heading: #0f172a; --muted: #475569; --border: #bfdbfe; --error: #b42318; --shadow-soft: 0 1px 2px rgb(37 99 235 / .05), 0 8px 24px rgb(37 99 235 / .08); }
+body { margin: 0; min-width: 320px; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button:not(:disabled), a { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent-soft); color: var(--heading); }
