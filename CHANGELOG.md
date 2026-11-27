@@ -18,6 +18,7 @@
 
 ### Fixed
 
+- Chat stream failures display a generic message to keep upstream error details out of the browser UI.
 - Markdown replies avoid extra blank lines between blocks and duplicate hard breaks while preserving line breaks in message text.
 - Switching threads cancels the obsolete history request so a slower response cannot replace the selected conversation.
 - Resetting a password clears the frontend session and returns the user to sign-in with confirmation.

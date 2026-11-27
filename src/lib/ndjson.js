@@ -9,7 +9,7 @@ export async function readNDJSON(body, onEvent) {
     let event;
     try { event = JSON.parse(line); }
     catch { throw new Error('The response was interrupted. Please start a new message.'); }
-    if (event.type === 'error') throw new Error(typeof event.content === 'string' ? event.content : 'MainChatbot could not finish this response. Please try again.');
+    if (event.type === 'error') throw new Error('MainChatbot could not finish this response. Please try again.');
     if (event.type === 'done') completed = true;
     else if (event.type === 'token' && typeof event.content === 'string') onEvent(event.content);
   }

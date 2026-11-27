@@ -1,6 +1,6 @@
 # MainChatbot frontend
 
-React web app for signing in, starting a conversation, and reopening saved chats. It uses React Router for account and chat routes, Tailwind CSS and shared tokens for styling, and streaming Markdown for assistant replies.
+React web app for signing in, starting a conversation, and reopening saved chats. It uses React Router for account and chat routes, Tailwind CSS and shared tokens for styling, and Markdown for assistant replies.
 
 The browser tab reads **MainChatbot** across the app. In the chat workspace, the active conversation title appears in the header and sidebar.
 
@@ -22,7 +22,7 @@ Open [MainChatbot on localhost](http://localhost:5173). Set the backend's `FRONT
 ## Try the chat flow
 
 1. Register, verify your email, and sign in. `/chat` shows a blank transcript and the composer. Previously saved conversations appear in the sidebar.
-2. Send a message. MainChatbot creates a `thread_id`, opens `/chat/<threadId>`, and streams the reply.
+2. Send a message. MainChatbot creates a `thread_id`, opens `/chat/<threadId>`, and displays the reply when the assistant finishes.
 3. Select a saved conversation, including the active one, to fetch its latest saved messages. Reload its URL to reopen it, or select **New Chat** to start with a blank transcript again.
 
 Try a current-weather or web-search question to exercise the backend's lookup tools through the same composer.
@@ -37,7 +37,7 @@ npm run build
 node --test test/chat.test.js tests/api.test.mjs
 ```
 
-The chat suite currently has one known failure involving streamed provider error text. The parser passes that text through while the test expects a generic message. See the [test and review guide](doc/PROJECT_GUIDE.md#testing-and-review) for coverage and a browser walkthrough.
+The chat suite covers stream decoding, cancellation, generic error messages, and the current-chat request. See the [test and review guide](doc/PROJECT_GUIDE.md#testing-and-review) for a browser walkthrough.
 
 ## Documentation
 
